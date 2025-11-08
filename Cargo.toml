@@ -1,0 +1,50 @@
+[package]
+name = "proxy_socks5"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "SOCKS5 到 HTTP 代理转换器 - 高性能协议转换服务"
+license = "MIT"
+
+[dependencies]
+# 异步运行时和网络库
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# HTTP 客户端
+reqwest = { version = "0.11", features = ["json", "stream"] }
+hyper = { version = "0.14", features = ["full"] }
+
+# SOCKS5 协议支持
+socks = "0.3"
+
+# 序列化和配置
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# 日志和错误处理
+log = "0.4"
+env_logger = "0.10"
+anyhow = "1.0"
+thiserror = "1.0"
+
+# 网络工具
+bytes = "1.5"
+futures = "0.3"
+
+# 性能监控（可选）
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[dev-dependencies]
+# 测试依赖
+tokio-test = "0.4"
+mockito = "1.2"
+
+[profile.release]
+# 发布版本优化配置
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
